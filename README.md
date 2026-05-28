@@ -20,7 +20,6 @@ cliente/servidor.
 flask-debugging-example-web/
 ├── app.py
 ├── requirements.txt
-├── .vscode/launch.json                 # Configs: Flask + Chrome (debug full-stack)
 ├── flask_debugging_example_web/
 │   ├── routes/
 │   │   └── tareas.py                   # /, /dashboard, /api/tareas, /api/stats
@@ -68,11 +67,13 @@ flask --app app.py run --host=0.0.0.0 --port=5001
 
 **Con debugger:**
 
-- Solo backend: F5 con la config **"Flask: levantar Web (con debugger)"**.
-- Solo frontend JS: F5 con la config **"Chrome: debug del JS (cliente)"**
-  (requiere la extension oficial de Microsoft "Debugger for Chrome", aunque
-  versiones recientes de VS Code ya la incluyen).
-- **Ambos a la vez:** la config compuesta **"Web + Chrome (full-stack debug)"**.
+- **Backend (Python):** abrir `app.py` en VS Code y presionar **F5** → seleccionar
+  **"Python Debugger: Debug Python File"**. Asegurarse de tener `FLASK_DEBUG=1`
+  para activar tambien el debugger de Werkzeug en el browser.
+- **Frontend (JavaScript):** abrir `http://localhost:5001/dashboard` en Chrome
+  y usar **F12** → pestana **Sources** para poner breakpoints en
+  `static/js/dashboard.js`. Tambien se puede agregar `debugger;` en el JS para
+  que se detenga automaticamente al pasar por esa linea (mientras DevTools este abierto).
 
 ## Paginas
 
