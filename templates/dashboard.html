@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard (renderiza con JS)</h2>
+
+<p class="hint">
+    Esta pagina dispara <code>fetch</code>s y arma el HTML con JS. Hay 6 bugs
+    en <code>static/js/dashboard.js</code>. Abrir <b>DevTools</b> (F12) →
+    <b>Sources</b> para poner breakpoints.
+</p>
+
+<section class="stats">
+    <h3>Estadisticas</h3>
+    <ul id="stats-list">
+        <li>Cargando...</li>
+    </ul>
+</section>
+
+<section class="acciones">
+    <h3>Marcar varias tareas (boton)</h3>
+    <p>Cada boton deberia mostrar el ID de la tarea correspondiente, pero...</p>
+    <div id="botones-acciones"></div>
+</section>
+
+<section class="tabla-tareas">
+    <h3>Listado</h3>
+    <button id="btn-recargar">Recargar</button>
+    <button id="btn-mostrar-completadas">Mostrar solo completadas</button>
+    <table class="tabla" id="tabla">
+        <thead>
+            <tr><th>ID</th><th>Titulo</th><th>Vence</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

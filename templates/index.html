@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de tareas{% endblock %}
+
+{% block content %}
+<h2>Lista de tareas</h2>
+
+<form method="GET" class="filtros">
+    <label>
+        Prioridad:
+        <select name="prioridad" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            <option value="1" {% if prioridad_actual == '1' %}selected{% endif %}>1 (alta)</option>
+            <option value="2" {% if prioridad_actual == '2' %}selected{% endif %}>2 (media)</option>
+            <option value="3" {% if prioridad_actual == '3' %}selected{% endif %}>3 (baja)</option>
+        </select>
+    </label>
+</form>
+
+{% if tareas %}
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titulo</th>
+            <th>Vence</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tareas %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.titulo }}</td>
+            <td>{{ t.vence }}</td>
+            <td>{{ t.prioridad }}</td>
+            <td>{% if t.completada %}OK{% else %}Pendiente{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">No hay tareas que mostrar.</p>
+{% endif %}
+{% endblock %}
